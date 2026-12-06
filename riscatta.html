@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Riscatta ACLS Leader su App Store</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alepgg.github.io/aclsleader/riscatta.html">
+  <meta property="og:title" content="ACLS Leader · Codice regalo">
+  <meta property="og:description" content="Apri il link su iPhone o iPad per riscattare l’app sull’App Store.">
+  <meta property="og:image" content="https://alepgg.github.io/aclsleader/riscatto-anteprima.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Icona di ACLS Leader">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ACLS Leader · Codice regalo">
+  <meta name="twitter:description" content="Apri il link su iPhone o iPad per riscattare l’app sull’App Store.">
+  <meta name="twitter:image" content="https://alepgg.github.io/aclsleader/riscatto-anteprima.jpg">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+      padding: 1.25rem; background: #101117; color: #f5f5f8; font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(100%, 29rem); text-align: center; padding: 1.5rem; border-radius: 1.25rem;
+      background: #1b1d27; border: 1px solid #3c3f4e; }
+    img { width: 6rem; height: 6rem; object-fit: contain; border-radius: 1.35rem; }
+    h1 { font-size: clamp(1.55rem, 6vw, 2rem); line-height: 1.15; margin: .8rem 0 1rem; }
+    p { color: #dcdeea; }
+    a { color: #a9ccff; }
+    .button { display: inline-block; padding: .8rem 1.15rem; border-radius: .75rem; background: #b7d5ff;
+      color: #102445; font-weight: 700; text-decoration: none; }
+    details { margin-top: 1.25rem; }
+    summary { cursor: pointer; }
+    code { display: block; margin-top: .6rem; font-size: 1.05rem; user-select: all; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #f5f5f8; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon.png" alt="" width="96" height="96">
+    <h1>ACLS Leader</h1>
+    <p id="hint">Apri la scheda su iPhone o iPad.</p>
+    <a class="button" id="app-store" href="https://apps.apple.com/app/id6833923864">Apri la scheda App Store</a>
+    <details id="manual" hidden>
+      <summary>Mostra il codice per il riscatto manuale</summary>
+      <code id="promo-code"></code>
+      <p>Apri App Store, tocca la foto del profilo e scegli «Usa carta regalo o codice promozionale».</p>
+    </details>
+  </main>
+  <script>
+    const code = window.location.hash.slice(1).toUpperCase();
+    if (/^[A-Z0-9]{12}$/.test(code)) {
+      const button = document.getElementById("app-store");
+      const redeem = new URL("https://apps.apple.com/redeem");
+      redeem.searchParams.set("ctx", "apps");
+      redeem.searchParams.set("code", code);
+      button.href = redeem.href;
+      button.textContent = "Riscatta su App Store";
+      document.getElementById("hint").textContent = "Apri l’App Store da iPhone o iPad per riscattare la tua copia gratuita.";
+      document.getElementById("promo-code").textContent = code;
+      document.getElementById("manual").hidden = false;
+    }
+  </script>
+</body>
+</html>
